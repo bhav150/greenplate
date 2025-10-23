@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GreenPlate - Your personalized vegan meal planning companion">
+    <meta name="theme-color" content="#4CAF50">
+    <title>GreenPlate - Vegan Meal Planner</title>
+    
+    <!-- PWA Meta Tags -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="images/icon-192.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="spinner"></div>
+        <p>Loading GreenPlate...</p>
+    </div>
+
+    <!-- Auth Screen -->
+    <div id="authScreen" class="auth-screen hidden">
+        <div class="auth-container">
+            <div class="auth-header">
+                <div class="logo">
+                    <i class="fas fa-leaf"></i>
+                    <h1>GreenPlate</h1>
+                </div>
+                <p class="tagline">Your Personalized Vegan Meal Planning Companion</p>
+            </div>
+
+            <!-- Login Form -->
+            <div id="loginForm" class="auth-form">
+                <h2>Welcome Back</h2>
+                <form id="loginFormElement">
+                    <div class="form-group">
+                        <label for="loginEmail"><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" id="loginEmail" required placeholder="your@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword"><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" id="loginPassword" required placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-sign-in-alt"></i> Sign In
+                    </button>
+                </form>
+                <p class="auth-switch">
+                    Don't have an account? <a href="#" id="showSignup">Sign up</a>
+                </p>
+            </div>
+
+            <!-- Signup Form -->
+            <div id="signupForm" class="auth-form hidden">
+                <h2>Start Your Journey</h2>
+                <form id="signupFormElement">
+                    <div class="form-group">
+                        <label for="signupName"><i class="fas fa-user"></i> Full Name</label>
+                        <input type="text" id="signupName" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="signupEmail"><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" id="signupEmail" required placeholder="your@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="signupPassword"><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" id="signupPassword" required placeholder="••••••••" minlength="6">
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-user-plus"></i> Create Account
+                    </button>
+                </form>
+                <p class="auth-switch">
+                    Already have an account? <a href="#" id="showLogin">Sign in</a>
+                </p>
+            </div>
+
+            <div class="auth-features">
+                <div class="feature-item">
+                    <i class="fas fa-utensils"></i>
+                    <span>7-Day Meal Plans</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-heart"></i>
+                    <span>Health Tips</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-mobile-alt"></i>
+                    <span>Mobile Friendly</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="mainApp" class="main-app hidden">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <i class="fas fa-leaf"></i>
+                    <span>GreenPlate</span>
+                </div>
+                <div class="nav-menu">
+                    <a href="#" class="nav-link active" data-page="dashboard">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="#" class="nav-link" data-page="meals">
+                        <i class="fas fa-utensils"></i>
+                        <span>Meal Plans</span>
+                    </a>
+                    <a href="#" class="nav-link" data-page="tips">
+                        <i class="fas fa-lightbulb"></i>
+                        <span>Health Tips</span>
+                    </a>
+                    <a href="#" class="nav-link" data-page="account">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Account</span>
+                    </a>
+                    <a href="#" class="nav-link" data-page="feedback">
+                        <i class="fas fa-comments"></i>
+                        <span>Feedback</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" id="navToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Dashboard Page -->
+        <div id="dashboardPage" class="page active">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Welcome, <span id="userName">Friend</span>! 🌱</h1>
+                    <p class="subtitle">Your personalized vegan meal planning dashboard</p>
+                </div>
+
+                <!-- Subscription Status -->
+                <div id="subscriptionBanner" class="subscription-banner">
+                    <div class="banner-content">
+                        <i class="fas fa-gift"></i>
+                        <div>
+                            <h3>Start Your Free Trial!</h3>
+                            <p>Get 7 days of premium meal plans absolutely free</p>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" id="startTrialBtn">
+                        Start Free Trial
+                    </button>
+                </div>
+
+                <!-- Daily Overview -->
+                <div class="daily-overview">
+                    <h2>Today's Meal Plan</h2>
+                    <div class="day-selector">
+                        <button class="day-btn" id="prevDay"><i class="fas fa-chevron-left"></i></button>
+                        <span class="current-day" id="currentDay">Monday</span>
+                        <button class="day-btn" id="nextDay"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                    
+                    <div class="meals-grid" id="todayMeals">
+                        <!-- Meals will be loaded here -->
+                    </div>
+
+                    <div class="daily-stats">
+                        <div class="stat-card">
+                            <i class="fas fa-fire"></i>
+                            <div>
+                                <span class="stat-value" id="dailyCalories">0</span>
+                                <span class="stat-label">Total Calories</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-drumstick-bite"></i>
+                            <div>
+                                <span class="stat-value" id="dailyProtein">0g</span>
+                                <span class="stat-label">Protein</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-bread-slice"></i>
+                            <div>
+                                <span class="stat-value" id="dailyCarbs">0g</span>
+                                <span class="stat-label">Carbs</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-cheese"></i>
+                            <div>
+                                <span class="stat-value" id="dailyFats">0g</span>
+                                <span class="stat-label">Fats</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Tip -->
+                <div class="quick-tip" id="quickTip">
+                    <i class="fas fa-lightbulb"></i>
+                    <p></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Meal Plans Page -->
+        <div id="mealsPage" class="page">
+            <div class="container">
+                <div class="page-header">
+                    <h1>7-Day Meal Plans 📅</h1>
+                    <p class="subtitle">Complete weekly meal rotation</p>
+                </div>
+
+                <div class="week-navigation">
+                    <button class="btn btn-outline" id="viewCurrentWeek">
+                        <i class="fas fa-calendar-day"></i> Current Week
+                    </button>
+                    <button class="btn btn-outline" id="viewQuickPlanGenerator">
+                        <i class="fas fa-bolt"></i> Quick Meal Plans
+                    </button>
+                    <button class="btn btn-outline" id="viewGlutenFree">
+                        <i class="fas fa-wheat"></i> Gluten-Free Only
+                    </button>
+                </div>
+
+                <div id="weeklyMealsContainer">
+                    <!-- Weekly meals will be loaded here -->
+                </div>
+
+                <!-- Gluten-Free & Quick Meal Plans Section -->
+                <div id="specialMealsContainer" class="hidden">
+                    <div class="special-meals-header">
+                        <h2 id="specialMealsTitle">Special Meal Plans</h2>
+                        <p id="specialMealsSubtitle" class="subtitle"></p>
+                    </div>
+                    <div id="specialMealsGrid" class="meals-grid">
+                        <!-- Special meals will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ad-Hoc Quick Meal Plans Page -->
+        <div id="quickPlansPage" class="page">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Quick Meal Plan Generator ⚡</h1>
+                    <p class="subtitle">Create custom meal plans based on your needs</p>
+                </div>
+
+                <!-- Meal Plan Generator Options -->
+                <div class="generator-options">
+                    <div class="option-card">
+                        <h3><i class="fas fa-sliders-h"></i> Customize Your Plan</h3>
+                        
+                        <div class="option-group">
+                            <label class="option-label">
+                                <input type="checkbox" id="genGlutenFree" class="option-checkbox">
+                                <span class="option-text">
+                                    <i class="fas fa-wheat"></i> Gluten-Free Only
+                                    <small>Show only meals without gluten</small>
+                                </span>
+                            </label>
+                        </div>
+
+                        <div class="option-group">
+                            <label class="option-label">
+                                <input type="checkbox" id="genQuickMeals" class="option-checkbox">
+                                <span class="option-text">
+                                    <i class="fas fa-clock"></i> Quick Meals Only (Under 15 min)
+                                    <small>Perfect for busy schedules</small>
+                                </span>
+                            </label>
+                        </div>
+
+                        <div class="option-group">
+                            <label class="option-label">Meal Type:</label>
+                            <select id="genMealType" class="option-select">
+                                <option value="">All Meal Types</option>
+                                <option value="breakfast">Breakfast Only</option>
+                                <option value="lunch">Lunch Only</option>
+                                <option value="dinner">Dinner Only</option>
+                            </select>
+                        </div>
+
+                        <div class="option-group">
+                            <label class="option-label">Number of Meals:</label>
+                            <select id="genMealCount" class="option-select">
+                                <option value="3">3 Meals</option>
+                                <option value="5">5 Meals</option>
+                                <option value="7" selected>7 Meals</option>
+                                <option value="14">14 Meals (2 Weeks)</option>
+                                <option value="21">21 Meals (All Available)</option>
+                            </select>
+                        </div>
+
+                        <button class="btn btn-primary btn-large" id="generatePlanBtn">
+                            <i class="fas fa-magic"></i> Generate My Meal Plan
+                        </button>
+                    </div>
+
+                    <!-- Quick Presets -->
+                    <div class="option-card">
+                        <h3><i class="fas fa-bolt"></i> Quick Presets</h3>
+                        <p class="preset-description">Choose a ready-made plan:</p>
+                        
+                        <button class="btn btn-outline preset-btn" data-preset="glutenFree">
+                            <i class="fas fa-wheat"></i> Gluten-Free Week
+                        </button>
+                        
+                        <button class="btn btn-outline preset-btn" data-preset="quickOnly">
+                            <i class="fas fa-clock"></i> Quick Meals Week
+                        </button>
+                        
+                        <button class="btn btn-outline preset-btn" data-preset="breakfastOnly">
+                            <i class="fas fa-mug-hot"></i> Breakfast Ideas
+                        </button>
+                        
+                        <button class="btn btn-outline preset-btn" data-preset="lunchOnly">
+                            <i class="fas fa-utensils"></i> Lunch Ideas
+                        </button>
+                        
+                        <button class="btn btn-outline preset-btn" data-preset="dinnerOnly">
+                            <i class="fas fa-moon"></i> Dinner Ideas
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Generated Plan Display -->
+                <div id="generatedPlanContainer" class="generated-plan hidden">
+                    <div class="generated-plan-header">
+                        <h2><i class="fas fa-check-circle"></i> Your Custom Meal Plan</h2>
+                        <div class="plan-stats">
+                            <span class="plan-stat">
+                                <i class="fas fa-utensils"></i>
+                                <strong id="planMealCount">0</strong> meals
+                            </span>
+                            <span class="plan-stat">
+                                <i class="fas fa-fire"></i>
+                                <strong id="planAvgCalories">0</strong> avg calories
+                            </span>
+                        </div>
+                        <button class="btn btn-outline" id="regeneratePlanBtn">
+                            <i class="fas fa-sync"></i> Generate New Plan
+                        </button>
+                    </div>
+                    
+                    <div id="generatedMealsGrid" class="meals-grid">
+                        <!-- Generated meals will appear here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Health Tips Page -->
+        <div id="tipsPage" class="page">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Health & Wellness Tips 💚</h1>
+                    <p class="subtitle">Expert advice for your vegan journey</p>
+                </div>
+
+                <div class="tips-filter">
+                    <button class="filter-btn active" data-category="all">All Tips</button>
+                    <button class="filter-btn" data-category="nutrition">Nutrition</button>
+                    <button class="filter-btn" data-category="cooking">Cooking</button>
+                    <button class="filter-btn" data-category="wellness">Wellness</button>
+                </div>
+
+                <div class="tips-grid" id="tipsContainer">
+                    <!-- Tips will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Account Page -->
+        <div id="accountPage" class="page">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Account Settings ⚙️</h1>
+                    <p class="subtitle">Manage your subscription and preferences</p>
+                </div>
+
+                <div class="account-sections">
+                    <!-- Subscription Info -->
+                    <div class="account-card">
+                        <h2><i class="fas fa-crown"></i> Subscription</h2>
+                        <div class="subscription-info">
+                            <div class="info-row">
+                                <span>Status:</span>
+                                <span class="status-badge" id="subStatus">Free Trial</span>
+                            </div>
+                            <div class="info-row">
+                                <span>Plan:</span>
+                                <span id="subPlan">Premium Monthly</span>
+                            </div>
+                            <div class="info-row">
+                                <span>Price:</span>
+                                <span id="subPrice">$9.99/month</span>
+                            </div>
+                            <div class="info-row">
+                                <span>Trial Ends:</span>
+                                <span id="trialEnds">-</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" id="manageSubscription">
+                            <i class="fas fa-credit-card"></i> Manage Subscription
+                        </button>
+                    </div>
+
+                    <!-- Profile Info -->
+                    <div class="account-card">
+                        <h2><i class="fas fa-user"></i> Profile</h2>
+                        <div class="profile-info">
+                            <div class="info-row">
+                                <span>Name:</span>
+                                <span id="profileName">-</span>
+                            </div>
+                            <div class="info-row">
+                                <span>Email:</span>
+                                <span id="profileEmail">-</span>
+                            </div>
+                            <div class="info-row">
+                                <span>Member Since:</span>
+                                <span id="memberSince">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Preferences -->
+                    <div class="account-card">
+                        <h2><i class="fas fa-sliders-h"></i> Preferences</h2>
+                        <div class="preferences">
+                            <div class="pref-item">
+                                <label>
+                                    <input type="checkbox" id="prefGlutenFree">
+                                    <span>Gluten-Free Options</span>
+                                </label>
+                            </div>
+                            <div class="pref-item">
+                                <label>
+                                    <input type="checkbox" id="prefHighProtein">
+                                    <span>High-Protein Meals</span>
+                                </label>
+                            </div>
+                            <div class="pref-item">
+                                <label>
+                                    <input type="checkbox" id="prefQuickMeals">
+                                    <span>Quick Meals Only (Under 30 min)</span>
+                                </label>
+                            </div>
+                            <div class="pref-item">
+                                <label>
+                                    <input type="checkbox" id="prefEmailNotif" checked>
+                                    <span>Email Notifications</span>
+                                </label>
+                            </div>
+                        </div>
+                        <button class="btn btn-outline" id="savePreferences">
+                            <i class="fas fa-save"></i> Save Preferences
+                        </button>
+                    </div>
+
+                    <!-- Logout -->
+                    <div class="account-card">
+                        <button class="btn btn-danger" id="logoutBtn">
+                            <i class="fas fa-sign-out-alt"></i> Sign Out
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feedback Page -->
+        <div id="feedbackPage" class="page">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Feedback & Support 💬</h1>
+                    <p class="subtitle">We'd love to hear from you! Share your thoughts, suggestions, or report issues.</p>
+                </div>
+
+                <!-- Feedback Stats -->
+                <div class="feedback-stats">
+                    <div class="stat-card">
+                        <i class="fas fa-paper-plane"></i>
+                        <div>
+                            <span class="stat-value" id="feedbackSent">0</span>
+                            <span class="stat-label">Feedback Sent</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <span class="stat-value">24-48h</span>
+                            <span class="stat-label">Response Time</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-users"></i>
+                        <div>
+                            <span class="stat-value">500+</span>
+                            <span class="stat-label">Active Users</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feedback Form -->
+                <div class="feedback-section">
+                    <div class="feedback-form-container">
+                        <div class="form-header">
+                            <h2><i class="fas fa-edit"></i> Submit Feedback</h2>
+                            <p>Your feedback helps us improve GreenPlate for everyone!</p>
+                        </div>
+
+                        <form id="feedbackForm" class="feedback-form">
+                            <div class="form-group">
+                                <label for="feedbackType">
+                                    <i class="fas fa-tag"></i> Feedback Type *
+                                </label>
+                                <select id="feedbackType" required class="form-select">
+                                    <option value="">Select a type...</option>
+                                    <option value="suggestion">💡 Suggestion</option>
+                                    <option value="bug">🐛 Bug Report</option>
+                                    <option value="feature">⭐ Feature Request</option>
+                                    <option value="question">❓ Question</option>
+                                    <option value="compliment">💚 Compliment</option>
+                                    <option value="complaint">⚠️ Complaint</option>
+                                    <option value="other">📝 Other</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="feedbackSubject">
+                                    <i class="fas fa-heading"></i> Subject *
+                                </label>
+                                <input 
+                                    type="text" 
+                                    id="feedbackSubject" 
+                                    required 
+                                    placeholder="Brief summary of your feedback"
+                                    maxlength="100"
+                                    class="form-input"
+                                >
+                                <small class="char-count">
+                                    <span id="subjectCount">0</span>/100 characters
+                                </small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="feedbackMessage">
+                                    <i class="fas fa-comment-dots"></i> Message *
+                                </label>
+                                <textarea 
+                                    id="feedbackMessage" 
+                                    required 
+                                    rows="6"
+                                    placeholder="Please provide as much detail as possible..."
+                                    maxlength="1000"
+                                    class="form-textarea"
+                                ></textarea>
+                                <small class="char-count">
+                                    <span id="messageCount">0</span>/1000 characters
+                                </small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="feedbackRating">
+                                    <i class="fas fa-star"></i> Overall Experience
+                                </label>
+                                <div class="rating-container">
+                                    <div class="star-rating" id="starRating">
+                                        <i class="far fa-star" data-rating="1"></i>
+                                        <i class="far fa-star" data-rating="2"></i>
+                                        <i class="far fa-star" data-rating="3"></i>
+                                        <i class="far fa-star" data-rating="4"></i>
+                                        <i class="far fa-star" data-rating="5"></i>
+                                    </div>
+                                    <span class="rating-label" id="ratingLabel">Rate your experience</span>
+                                </div>
+                                <input type="hidden" id="feedbackRating" value="0">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="feedbackFollowup">
+                                    <span>I'd like to receive a response to this feedback</span>
+                                </label>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary btn-large">
+                                    <i class="fas fa-paper-plane"></i> Submit Feedback
+                                </button>
+                                <button type="reset" class="btn btn-outline" id="resetFeedbackForm">
+                                    <i class="fas fa-redo"></i> Clear Form
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Feedback History -->
+                    <div class="feedback-history-container">
+                        <div class="history-header">
+                            <h2><i class="fas fa-history"></i> Your Feedback History</h2>
+                            <p>View your previously submitted feedback</p>
+                        </div>
+
+                        <div id="feedbackHistory" class="feedback-history">
+                            <div class="empty-state">
+                                <i class="fas fa-inbox"></i>
+                                <p>No feedback submitted yet</p>
+                                <small>Your feedback submissions will appear here</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Section -->
+                <div class="faq-section">
+                    <h2><i class="fas fa-question-circle"></i> Frequently Asked Questions</h2>
+                    
+                    <div class="faq-grid">
+                        <div class="faq-item">
+                            <h3>How quickly will I get a response?</h3>
+                            <p>We aim to respond to all feedback within 24-48 hours. Urgent issues are prioritized.</p>
+                        </div>
+
+                        <div class="faq-item">
+                            <h3>Can I attach screenshots?</h3>
+                            <p>Currently, screenshots aren't supported in MVP. This feature is coming in v1.2. For now, please describe issues in detail.</p>
+                        </div>
+
+                        <div class="faq-item">
+                            <h3>Will my feedback be anonymous?</h3>
+                            <p>Your feedback is associated with your account email, but we keep all feedback confidential and never share it publicly.</p>
+                        </div>
+
+                        <div class="faq-item">
+                            <h3>How do I report a bug?</h3>
+                            <p>Select "Bug Report" as the type and provide: 1) What you were doing, 2) What happened, 3) What you expected to happen.</p>
+                        </div>
+
+                        <div class="faq-item">
+                            <h3>Can I suggest new recipes?</h3>
+                            <p>Absolutely! Select "Suggestion" and share your recipe ideas. We love community input!</p>
+                        </div>
+
+                        <div class="faq-item">
+                            <h3>What happens to my feedback?</h3>
+                            <p>All feedback is reviewed by our team. Feature requests are added to our roadmap, bugs are prioritized for fixes, and suggestions help shape future updates.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="contact-info">
+                    <h2><i class="fas fa-envelope"></i> Other Ways to Reach Us</h2>
+                    <div class="contact-methods">
+                        <div class="contact-card">
+                            <i class="fas fa-envelope"></i>
+                            <h3>Email Support</h3>
+                            <p>support@greenplate.app</p>
+                            <small>For detailed inquiries</small>
+                        </div>
+                        <div class="contact-card">
+                            <i class="fab fa-twitter"></i>
+                            <h3>Social Media</h3>
+                            <p>@greenplate</p>
+                            <small>Quick updates & tips</small>
+                        </div>
+                        <div class="contact-card">
+                            <i class="fas fa-comments"></i>
+                            <h3>Community Forum</h3>
+                            <p>community.greenplate.app</p>
+                            <small>Connect with other users</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recipe Modal -->
+    <div id="recipeModal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="closeModal">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="recipeDetails">
+                <!-- Recipe details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Subscription Modal -->
+    <div id="subscriptionModal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content subscription-modal">
+            <button class="modal-close" id="closeSubModal">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="subscription-plan">
+                <div class="plan-header">
+                    <i class="fas fa-crown"></i>
+                    <h2>GreenPlate Premium</h2>
+                    <p>Start your 7-day free trial</p>
+                </div>
+                <div class="plan-price">
+                    <span class="price">$9.99</span>
+                    <span class="period">/month</span>
+                </div>
+                <div class="plan-features">
+                    <div class="feature">
+                        <i class="fas fa-check"></i>
+                        <span>7-Day Rotating Meal Plans</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-check"></i>
+                        <span>21 Delicious Vegan Recipes</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-check"></i>
+                        <span>Nutritional Information</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-check"></i>
+                        <span>Health & Wellness Tips</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-check"></i>
+                        <span>Shopping Lists</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-check"></i>
+                        <span>Mobile Access</span>
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-large" id="confirmSubscription">
+                    <i class="fas fa-credit-card"></i> Start Free Trial
+                </button>
+                <p class="trial-info">
+                    Your trial starts today. Cancel anytime during the trial period at no charge.
+                    After 7 days, your subscription will automatically renew at $9.99/month.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="js/meals-data.js"></script>
+    <script src="js/tips-data.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Register Service Worker for PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('service-worker.js')
+                    .then(reg => console.log('Service Worker registered'))
+                    .catch(err => console.log('Service Worker registration failed'));
+            });
+        }
+    </script>
+</body>
+</html>

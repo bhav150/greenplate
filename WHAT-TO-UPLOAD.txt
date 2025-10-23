@@ -1,0 +1,106 @@
+═══════════════════════════════════════════════════════════
+    📦 GREENPLATE - FILES TO UPLOAD TO NETLIFY
+═══════════════════════════════════════════════════════════
+
+✅ SELECT AND UPLOAD THESE 7 ITEMS:
+
+┌─────────────────────────────────────────────────────────┐
+│  FILES (4):                                             │
+│                                                         │
+│  ✅ index.html              (37KB)                      │
+│  ✅ manifest.json           (3KB)                       │
+│  ✅ service-worker.js       (6KB)                       │
+│  ✅ netlify.toml            (1KB)                       │
+│                                                         │
+└─────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────┐
+│  FOLDERS (3):                                           │
+│                                                         │
+│  ✅ css/                    (folder with style.css)     │
+│  ✅ js/                     (folder with 3 JS files)    │
+│  ✅ images/                 (folder with 2 icons)       │
+│                                                         │
+└─────────────────────────────────────────────────────────┘
+
+═══════════════════════════════════════════════════════════
+
+🎯 TOTAL: 7 ITEMS TO UPLOAD
+
+═══════════════════════════════════════════════════════════
+
+📋 HOW TO UPLOAD:
+
+1. Go to: https://app.netlify.com/drop
+
+2. On your computer, SELECT these 7 items:
+   - index.html
+   - manifest.json
+   - service-worker.js
+   - netlify.toml
+   - css/ (entire folder)
+   - js/ (entire folder)
+   - images/ (entire folder)
+
+3. DRAG the selected items to Netlify
+
+4. DROP them into the upload zone
+
+5. WAIT 30 seconds
+
+6. GET your live URL!
+
+═══════════════════════════════════════════════════════════
+
+⚠️  IMPORTANT: CORRECT STRUCTURE
+
+When you upload, Netlify should receive files like this:
+
+    Your Netlify Site (root)
+    │
+    ├── index.html          ← Must be at ROOT level!
+    ├── manifest.json
+    ├── service-worker.js
+    ├── netlify.toml
+    │
+    ├── css/
+    │   └── style.css
+    │
+    ├── js/
+    │   ├── app.js
+    │   ├── meals-data.js
+    │   └── tips-data.js
+    │
+    └── images/
+        ├── icon-192.svg
+        └── icon-512.svg
+
+❌ DON'T upload like this (will cause blank page):
+
+    Your Netlify Site
+    │
+    └── greenplate/         ← Extra folder = WRONG!
+        ├── index.html
+        └── ...
+
+═══════════════════════════════════════════════════════════
+
+✅ ALL FILES ARE READY - JUST UPLOAD THEM!
+
+═══════════════════════════════════════════════════════════
+
+🚀 AFTER UPLOAD YOU'LL GET:
+
+• Live URL: https://yoursite.netlify.app
+• HTTPS security (automatic)
+• Real food images for all 21 meals
+• User authentication
+• Meal plan generator
+• PWA functionality
+• Mobile responsive
+
+═══════════════════════════════════════════════════════════
+
+Need help? See: _DEPLOY_THIS_TO_NETLIFY.md
+
+═══════════════════════════════════════════════════════════
